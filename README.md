@@ -180,3 +180,4 @@ on the backend to the frontend's URL.
 - Tables are auto-created on startup (`db.create_all()`) for zero-config demos.
   `Flask-Migrate` is included if you prefer managed migrations (`flask db init/migrate/upgrade`).
 - The container runs as a **non-root** user on a **slim** base image.
+# inventory-management-backend
