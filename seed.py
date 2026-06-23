@@ -23,13 +23,14 @@ SAMPLE_CUSTOMERS = [
 
 def seed():
     with app.app_context():
+        print("Dropping all tables to reset schema...")
+        db.drop_all()
+        print("Creating all tables...")
         db.create_all()
         for p in SAMPLE_PRODUCTS:
-            if not Product.query.filter_by(sku=p["sku"]).first():
-                db.session.add(Product(**p))
+            db.session.add(Product(**p))
         for c in SAMPLE_CUSTOMERS:
-            if not Customer.query.filter_by(email=c["email"]).first():
-                db.session.add(Customer(**c))
+            db.session.add(Customer(**c))
         db.session.commit()
         print("Seeded sample products and customers.")
 
